@@ -1,9 +1,11 @@
-# Best practices for Secure Zephyr Applications and Deployment
 
 > This is a draft for review by the Zephyr Project Security Working Group, before being published as part of the Zephyr project documentation set.   It has been written more than a year ago, so it needs to be updated to reflect the current reality.  It should also be expanded to explain Kconfig options and how they interact with our security hardening features.
 
 
 ***
+
+
+# Best practices for Secure Zephyr Applications and Deployment
 
 
 The Zephyr OS is a small, scalable, real-time operating system that supports multiple architectures and resource-constrained systems.  Because of these constraints, secure development using Zephyr OS can be different from secure development on other operating systems.
