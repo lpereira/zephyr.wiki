@@ -24,7 +24,8 @@ Interrupt Service Routines (ISRs) are not FP capable. Any use of FP/SSE/MMX by a
 
 ## There is no system and application separation
 
-Applications are compiled together with the kernel into a single binary.  Applications run in ring 0, the same context as the kernel, and therefore have privileged access. There is no memory protection or access control normally present on larger systems (e.g. Linux or Windows).  There is no “principle of least privilege” possible in Zephyr OS. As such, application developers must adhere to the highest standards of secure software development, as any mistake will result in full system access for the attacker.  Protecting against this would cause unacceptable memory and performance impacts. It is also impossible to protect the kernel against attackers who have direct access to the hardware resources it utilizes.
+Deprecated:
+> Applications are compiled together with the kernel into a single binary.  Applications run in ring 0, the same context as the kernel, and therefore have privileged access. There is no memory protection or access control normally present on larger systems (e.g. Linux or Windows).  There is no “principle of least privilege” possible in Zephyr OS. As such, application developers must adhere to the highest standards of secure software development, as any mistake will result in full system access for the attacker.  Protecting against this would cause unacceptable memory and performance impacts. It is also impossible to protect the kernel against attackers who have direct access to the hardware resources it utilizes.
 
 ## Assumed Trust
 
@@ -38,7 +39,8 @@ This document does not access security issues associated with the following adve
 
 ## Communication protocols have been stripped of some security and privacy features
 
-The Zephyr OS provides the architecture necessary for secure cryptography and secure communication, and ensuring that necessary keys and device IDs are not exposed. Some of the protocols included in the Zephyr OS would normally have the ability to use cryptography to enhance their security and privacy.  However, there is no RawPublicKey for Constrained Application Protocol (CoAP) messages, and no signing is supported in routing protocol for Low-Power and Lossy Networks (RPL).  Developers needing such features to ensure their IoT devices maintain secure communications will need to implement these features themselves.
+Deprecated:
+> The Zephyr OS provides the architecture necessary for secure cryptography and secure communication, and ensuring that necessary keys and device IDs are not exposed. Some of the protocols included in the Zephyr OS would normally have the ability to use cryptography to enhance their security and privacy.  However, there is no RawPublicKey for Constrained Application Protocol (CoAP) messages, and no signing is supported in routing protocol for Low-Power and Lossy Networks (RPL).  Developers needing such features to ensure their IoT devices maintain secure communications will need to implement these features themselves.
 
 ## Attackers may have full access to devices
 
@@ -72,11 +74,13 @@ The developer must ensure the integrity of hardware used to run Zephyr OS and ap
 
 The developer must ensure all kernel tasks and threads are allocated sufficient stack memory.
 
-Some memory protections may be available but are not enabled by default due to performance and memory footprint impact. For example, stack canaries can be enabled for debugging purposes but are typically not used in production environments.
+Deprecated:
+> Some memory protections may be available but are not enabled by default due to performance and memory footprint impact. For example, stack canaries can be enabled for debugging purposes but are typically not used in production environments.
 
 ## Entropy and Pseudo Random Number Generation
 
-To ensure the security of any cryptography used on Zephyr OS (for example, for secure communications), products ensure Zephyr OS pseudo random number generators are seeded with sufficient entropy. The ideal sources will depend heavily on the hardware and software sources of entropy available within a product. The Zephyr OS generic setup uses only time to ensure compatibility across devices, but time is not considered to be sufficient for good cryptographic security because it can allow an attacker a foothold into the system. This generic initialization (based on time) should never be used in a final product.
+Deprecated:
+> To ensure the security of any cryptography used on Zephyr OS (for example, for secure communications), products ensure Zephyr OS pseudo random number generators are seeded with sufficient entropy. The ideal sources will depend heavily on the hardware and software sources of entropy available within a product. The Zephyr OS generic setup uses only time to ensure compatibility across devices, but time is not considered to be sufficient for good cryptographic security because it can allow an attacker a foothold into the system. This generic initialization (based on time) should never be used in a final product.
 
 All systems in the Zephyr project use the default CS-PRNG (Cryptographically Secure PRNG) and the project requires all added BSPs to supply a good seed. Random API efficiency is critical, since the API is called frequently.
 
@@ -116,3 +120,4 @@ CONFIG_TIMER_RANDOM_GENERATOR
         * Prefer to use either:
             * CONFIG_ENTROPY_DEVICE_RANDOM_GENERATOR, which is a passthrough implementation that queries the entropy driver directly
             * CONFIG_XOROSHIRO_RANDOM_GENERATOR, which enables xoroshiro128, which uses the entropy driver only for its initial seed.
+
