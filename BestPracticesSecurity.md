@@ -104,14 +104,15 @@ Do not place secrets within volatile floating point registers. The Zephyr OS doe
 
 These are the build-time options that will directly affect security features provided by Zephyr.  Each of them will have their own, complete, documentation, that explains in detail how they should be used, and are listed here for convenience.
 * If supported by the platform, CONFIG_USERSPACE must be enabled.  This enables memory protection features that is assisted by the hardware, and makes it harder for user threads to corrupt the kernel or access devices that they were not given explicit permission to.  This is documented in great detail in the documentation, which includes information about how memory is partitioned, permission is given, and a lot of other important details: http://docs.zephyrproject.org/kernel/usermode/usermode.html
+    * When enabling userpsace, it's recommended to define CONFIG_EXECUTE_XOR_WRITE.  This will ensure that executable pages are not also writable.  There's a performance penalty when setting these memory partitions, so this can be disabled in release builds with hardcoded memory domains.
+    * It's recommended to split read-write memory sections between kernel and user areas by enabling the CONFIG_APPLICATION_MEMORY option.
+
 * On x86 platforms, the following recommendations should be followed:
     * It's recommended to enable CONFIG_X86_PAE_MODE, so that the XD (eXecute Disable) bit is used to disable execution of pages that does not contain program text.
     * On targets with speculative execution, CONFIG_RETPOLINE should be enabled to avoid branch target injection (aka Spectre V2).
     * The option CONFIG_GDT_DYNAMIC should be left at its default setting (disabled), to ensure that the GDT cannot be modified.
 * It is recommended to build Zephyr and the application with CONFIG_STACK_CANARIES enabled. This requires a random number generator; more details below.
-* If CONFIG_USERSPACE is set, it's recommended to define CONFIG_EXECUTE_XOR_WRITE.  This will ensure that executable pages are not also writable.  There's a performance penalty when setting these memory partitions, so this can be disabled in release builds with hardcoded memory domains.
 * It's strongly recommended to set CONFIG_STACK_POINTER_RANDOM.  This will randomize the initial stack pointer on thread creation, wasting up to the configured amount of bytes from the stack in an attempt to provide unpredictability where objects end up in memory. This also requires a random number generator.
-* It's recommended to split read-write memory sections between kernel and user areas by enabling the CONFIG_APPLICATION_MEMORY option.
 * Even though the kernel does not log a lot, it's a good practice to compile out debugging messages in release build by disabling CONFIG_THREAD_MONITOR, CONFIG_THREAD_STACK_INFO, CONFIG_SYS_LOG, CONFIG_KERNEL_DEBUG, and CONFIG_DEBUG.
 * It's recommended to keep CONFIG_CONSOLE_SHELL disabled, as it provides information such as version and uptime information. Similarly, CONFIG_BOOT_BANNER may be disabled to hide the same kind of information.
 * The option CONFIG_INIT_STACKS is not meant to be used as a security feature, but it will initialize thread stacks with a known value (0xaa) before they're first used. This helps in cases where threads are created and destroyed after system initialization, where there might be reuse of thread stack spaces.
