@@ -125,3 +125,8 @@ CONFIG_TIMER_RANDOM_GENERATOR
             * CONFIG_ENTROPY_DEVICE_RANDOM_GENERATOR, which is a passthrough implementation that queries the entropy driver directly
             * CONFIG_XOROSHIRO_RANDOM_GENERATOR, which enables xoroshiro128, which uses the entropy driver only for its initial seed.
 
+# Configuring mbedTLS
+
+mbedTLS, the library Zephyr distributes to provide SSL, TLS, and DTLS, alongside other related protocols and formats, is highly configurable at build time.  The default configuration file follows recommendations set forth in RFC 7525, which documents the best known methods for TLS and DTLS deployments.  However, the product development group should go through the configuration file, and enable only the features being used in the product; this will not only reduce ROM footprint, but also reduce the attack surface.  The mbedTLS project provides a number of [sample configuration](https://github.com/ARMmbed/mbedtls/tree/development/configs) files that can be used as starting point.
+
+In addition to configuring mbedTLS at build time, it's important to notice that its random number generator, while compliant with FIPS specs and thus presumably safe, requires a good source of entropy.  This can be provided both if mbedTLS is used directly (by calling mbedtls_entropy_add_source()), or by providing a callback function to the net_app library provided by Zephyr.
