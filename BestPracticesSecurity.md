@@ -24,8 +24,11 @@ Interrupt Service Routines (ISRs) are not FP capable. Any use of FP/SSE/MMX by a
 
 ## There is no system and application separation
 
-Deprecated:
-> Applications are compiled together with the kernel into a single binary.  Applications run in ring 0, the same context as the kernel, and therefore have privileged access. There is no memory protection or access control normally present on larger systems (e.g. Linux or Windows).  There is no “principle of least privilege” possible in Zephyr OS. As such, application developers must adhere to the highest standards of secure software development, as any mistake will result in full system access for the attacker.  Protecting against this would cause unacceptable memory and performance impacts. It is also impossible to protect the kernel against attackers who have direct access to the hardware resources it utilizes.
+Although applications are compiled together with the kernel into a single binary, there's an optional memory protection feature that will provide separation between the kernel and applications.  The feature is optional as it leverages hardware features (such as Memory Protection Units or Memory Management Units), and incurs in some overhead that smaller systems might not be able to afford.
+
+With this feature, all interaction with device drivers and some kernel objects (e.g. synchronization primitives) will go through a system call layer, that will not only validate all parameters, but also go through an access control list to determine if the thread that invoked that particular system call has been given permission.  System calls also validate types (e.g. it's not possible to call semaphore syscalls with pipe objects) and initialization status.
+
+On systems without the necessary hardware features, there is no “principle of least privilege” possible in Zephyr OS. As such, application developers must adhere to the highest standards of secure software development, as any mistake will result in full system access for the attacker.  Protecting against this would cause unacceptable memory and performance impacts. It is also impossible to protect the kernel against attackers who have direct access to the hardware resources it utilizes.
 
 ## Assumed Trust
 
