@@ -22,7 +22,7 @@ Threads using Floating Point (FP) operations are marked as such, so the system w
 
 Interrupt Service Routines (ISRs) are not FP capable. Any use of FP/SSE/MMX by an ISR requires the application itself to save and restore context. This is not a recommended practice.
 
-## There is no system and application separation
+## System and application separation
 
 Although applications are compiled together with the kernel into a single binary, there's an optional memory protection feature that will provide separation between the kernel and applications.  The feature is optional as it leverages hardware features (such as Memory Protection Units or Memory Management Units), and incurs in some overhead that smaller systems might not be able to afford.
 
