@@ -129,7 +129,7 @@ These are the build-time options that will directly affect security features pro
 * It's recommended to keep CONFIG_CONSOLE_SHELL disabled, as it provides information such as version and uptime information. Similarly, CONFIG_BOOT_BANNER may be disabled to hide the same kind of information.
 * The option CONFIG_INIT_STACKS is not meant to be used as a security feature, but it will initialize thread stacks with a known value (0xaa) before they're first used. This helps in cases where threads are created and destroyed after system initialization, where there might be reuse of thread stack spaces.
 
-# Configuring mbedTLS
+## Configuring mbedTLS
 
 mbedTLS, the library Zephyr distributes to provide SSL, TLS, and DTLS, alongside other related protocols and formats, is highly configurable at build time.  The default configuration file follows recommendations set forth in RFC 7525, which documents the best known methods for TLS and DTLS deployments.  However, the product development group should go through the configuration file, and enable only the features being used in the product; this will not only reduce ROM footprint, but also reduce the attack surface.  The mbedTLS project provides a number of [sample configuration](https://github.com/ARMmbed/mbedtls/tree/development/configs) files that can be used as starting point.
 
