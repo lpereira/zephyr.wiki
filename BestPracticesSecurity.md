@@ -123,7 +123,9 @@ These are the build-time options that will directly affect security features pro
     * It's recommended to enable CONFIG_X86_PAE_MODE, so that the XD (eXecute Disable) bit is used to disable execution of pages that does not contain program text.
     * On targets with speculative execution, CONFIG_RETPOLINE should be enabled to avoid branch target injection (aka Spectre V2).
     * The option CONFIG_GDT_DYNAMIC should be left at its default setting (disabled), to ensure that the GDT cannot be modified.
-* It is recommended to build Zephyr and the application with CONFIG_STACK_CANARIES enabled. This requires a random number generator; more details below.
+* For stack protection, there are two options that can be enabled:
+    * It is recommended to build Zephyr and the application with CONFIG_STACK_CANARIES enabled. This requires a random number generator; more details below.
+    * CONFIG_HW_STACK_PROTECTION, as the name implies, requires supported hardware.  This will catch some kinds of stack overflows while the CPU is in supervisor mode, and will panic the system should that happen.  If CONFIG_USERPACE is not enabled, the CPU is always executing in supervisor mode.  If this option is enabled, it's a good idea to enable a watchdog timer to reboot the system and restart it from a good known state.
 * It's strongly recommended to set CONFIG_STACK_POINTER_RANDOM.  This will randomize the initial stack pointer on thread creation, wasting up to the configured amount of bytes from the stack in an attempt to provide unpredictability where objects end up in memory. This also requires a random number generator.
 * Even though the kernel does not log a lot, it's a good practice to compile out debugging messages in release build by disabling CONFIG_THREAD_MONITOR, CONFIG_THREAD_STACK_INFO, CONFIG_SYS_LOG, CONFIG_KERNEL_DEBUG, and CONFIG_DEBUG.
 * It's recommended to keep CONFIG_CONSOLE_SHELL disabled, as it provides information such as version and uptime information. Similarly, CONFIG_BOOT_BANNER may be disabled to hide the same kind of information.
